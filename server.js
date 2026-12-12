@@ -6,8 +6,14 @@ const { DatabaseSync } = require('node:sqlite');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const DATA_FILE = path.join(__dirname, 'registrations.json');
-const DB_FILE = path.join(__dirname, 'taiseel.db');
+// Vercel functions have a read-only deployment filesystem. Use /tmp there;
+// keep project-local files for normal local development.
+const DATA_FILE = process.env.DATA_FILE || (process.env.VERCEL
+    ? path.join('/tmp', 'registrations.json')
+    : path.join(__dirname, 'registrations.json'));
+const DB_FILE = process.env.TAISEEL_DB_PATH || (process.env.VERCEL
+    ? path.join('/tmp', 'taiseel.db')
+    : path.join(__dirname, 'taiseel.db'));
 
 const DEFAULT_UNITS = [
     ['101', 1, 'Studio', 520, 'occupied', 540000, 1850, '2023-07-03'],
