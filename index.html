@@ -342,7 +342,76 @@
             .contact-bar { justify-content: center; padding-right: 0; font-size: 11px; }
             header { top: 30px; }
         }
-    </style>
+    
+
+        /* Seamless section transitions — visual-only, preserves existing layouts. */
+        .impact-bar,
+        .ceo-section,
+        #projects,
+        .services-bg,
+        .map-section,
+        .registration-section,
+        .split-section,
+        .partners-section {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .impact-bar::after,
+        .ceo-section::after,
+        #projects::after,
+        .services-bg::after,
+        .map-section::after,
+        .registration-section::after,
+        .split-section::after,
+        .partners-section::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: clamp(64px, 10vw, 150px);
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .impact-bar::after {
+            background: linear-gradient(to bottom, rgba(26,60,34,0), #fcfcfc);
+        }
+
+        .ceo-section::after {
+            background: linear-gradient(to bottom, rgba(252,252,252,0), #fff);
+        }
+
+        #projects::after {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), #1a3c22);
+        }
+
+        .services-bg::after {
+            background: linear-gradient(to bottom, rgba(26,60,34,0), #f4f4f4);
+        }
+
+        .map-section::after {
+            background: linear-gradient(to bottom, rgba(244,244,244,0), #f4f4f4);
+        }
+
+        .registration-section::after {
+            background: linear-gradient(to bottom, rgba(244,244,244,0), rgba(26,60,34,0.12));
+        }
+
+        .split-section::after {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+        }
+
+        .partners-section::after {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), #f9f9f9);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html:focus-within { scroll-behavior: auto; }
+        }
+
+</style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
